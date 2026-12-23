@@ -1,0 +1,45 @@
+name: Publish MTP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dev.margyt.acdownload.mtp.base64"
+      - ".github/workflows/publish-mtp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decode dev.margyt.acdownload.mtp
+        run: base64 -d dev.margyt.acdownload.mtp.base64 > dev.margyt.acdownload.mtp
+
+      - name: Commit the built .mtp next to the sources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dev.margyt.acdownload.mtp
+          if git diff --cached --quiet; then
+            echo "mtp already up to date"
+          else
+            git commit -m "Update built dev.margyt.acdownload.mtp"
+            git push
+          fi
+
+      - name: Attach the .mtp to release v1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 dev.margyt.acdownload.mtp --clobber
+          else
+            gh release create v1.0 dev.margyt.acdownload.mtp \
+              --title "v1.0 — Скачивание видео аккаунта" \
+              --notes "Первый выпуск плагина IWantDownloadSomethin (dev.margyt.acdownload): кнопка «⬇ Видео» на экране профиля TikTok, выбор публикаций аккаунта и сохранение в Movies/MargyT/<ник>. Установка: MargyT → Плагины → Установить плагин → выбрать .mtp."
+          fi

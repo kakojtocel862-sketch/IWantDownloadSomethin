@@ -1,0 +1,10 @@
+{
+  "id": "dev.margyt.acdownload",
+  "name": "Скачивание видео аккаунта",
+  "version": "1.0",
+  "author": "MargyCode",
+  "description": "Adds a «⬇ Видео» button on profiles: choose videos from the account and save them to Movies/MargyT/<nickname>.",
+  "description_ru": "Добавляет кнопку «⬇ Видео» на экране профиля: выберите ролики аккаунта и сохраните их в Movies/MargyT/<ник>.",
+  "entry": "dev.margyt.acdownload.Plugin",
+  "min_api": 4
+}
